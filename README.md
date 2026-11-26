@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ukeje Market
 
-## Getting Started
+A mobile-friendly online store with inventory tracking, order management, and a private staff dashboard. Built from the e-commerce website development proposal: browse by category, search, cart, checkout, stock movements, and low-stock alerts.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
+npx prisma migrate dev --name init
+npx prisma db seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Staff login: `admin@ukejemarket.com` / `Admin123!`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What is included
 
-## Learn More
+- Storefront: home, categories, product pages, search, cart, checkout, order confirmation, contact
+- Payments for this first version: pay on delivery/collection and bank transfer
+- Admin dashboard: products, categories, incoming stock, orders, reports, customer messages
+- Stock updates when an order is confirmed; stock is restored if the order is cancelled after confirmation
+- Low-stock alerts on the admin overview
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Product prices are stored in kobo and shown in naira
+- Change the store name, bank details, and admin password in `src/lib/constants.ts` and `.env` before sharing publicly
