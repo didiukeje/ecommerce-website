@@ -1,12 +1,12 @@
-export const STORE_NAME = "Ukeje Market";
+export const STORE_NAME = "Pebbles Hovers";
 export const STORE_TAGLINE = "Shop everyday essentials with clear stock and simple ordering.";
 export const STORE_PHONE = "+234 800 000 0000";
-export const STORE_EMAIL = "hello@ukejemarket.com";
+export const STORE_EMAIL = "hello@pebbleshovers.com";
 export const STORE_ADDRESS = "Lagos, Nigeria";
 
 export const BANK_DETAILS = {
   bank: "Zenith Bank",
-  accountName: "Ukeje Market",
+  accountName: "Pebbles Hovers",
   accountNumber: "1234567890",
 };
 

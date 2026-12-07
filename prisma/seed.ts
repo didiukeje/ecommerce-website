@@ -17,7 +17,7 @@ async function main() {
   const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD || "Admin123!", 10);
   await prisma.adminUser.create({
     data: {
-      email: (process.env.ADMIN_EMAIL || "admin@ukejemarket.com").toLowerCase(),
+      email: (process.env.ADMIN_EMAIL || "admin@pebbleshovers.com").toLowerCase(),
       name: "Store Administrator",
       passwordHash,
     },

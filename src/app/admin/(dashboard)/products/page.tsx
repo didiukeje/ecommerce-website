@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { deleteProduct, saveProduct } from "@/app/actions/admin";
+import { ActionForm } from "@/components/ActionForm";
 import { formatNaira } from "@/lib/money";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +14,7 @@ export default async function AdminProductsPage() {
   return (
     <div className="space-y-8">
       <h1 className="text-3xl font-semibold">Products</h1>
-      <form action={saveProduct} className="grid gap-3 rounded-2xl bg-paper p-5 shadow-sm md:grid-cols-2">
+      <ActionForm action={saveProduct} resetOnSuccess className="grid gap-3 rounded-2xl bg-paper p-5 shadow-sm md:grid-cols-2">
         <input name="name" required placeholder="Product name" className="rounded-xl border border-black/10 px-3 py-2" />
         <input name="priceNaira" type="number" required placeholder="Price in naira" className="rounded-xl border border-black/10 px-3 py-2" />
         <select name="categoryId" required className="rounded-xl border border-black/10 px-3 py-2">
@@ -29,7 +30,7 @@ export default async function AdminProductsPage() {
           <option value="false">Hidden</option>
         </select>
         <button className="rounded-full bg-green px-4 py-2 text-white">Add product</button>
-      </form>
+      </ActionForm>
       <div className="overflow-x-auto rounded-2xl bg-paper shadow-sm">
         <table className="w-full text-left text-sm">
           <thead>
@@ -49,10 +50,10 @@ export default async function AdminProductsPage() {
                 <td className="p-3">{formatNaira(product.priceKobo)}</td>
                 <td className="p-3">{product.stock}</td>
                 <td className="p-3">
-                  <form action={deleteProduct}>
+                  <ActionForm action={deleteProduct}>
                     <input type="hidden" name="id" value={product.id} />
                     <button className="text-red-700">Remove</button>
-                  </form>
+                  </ActionForm>
                 </td>
               </tr>
             ))}

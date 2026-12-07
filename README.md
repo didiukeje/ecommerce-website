@@ -1,4 +1,4 @@
-# Ukeje Market
+# Pebbles Hovers
 
 A mobile-friendly online store with inventory tracking, order management, and a private staff dashboard. Built from the e-commerce website development proposal: browse by category, search, cart, checkout, stock movements, and low-stock alerts.
 
@@ -13,7 +13,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Staff login: `admin@ukejemarket.com` / `Admin123!`
+Staff login: `admin@pebbleshovers.com` / `Admin123!`
 
 ## What is included
 

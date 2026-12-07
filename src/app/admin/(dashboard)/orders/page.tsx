@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { updateOrder } from "@/app/actions/admin";
+import { ActionForm } from "@/components/ActionForm";
 import { formatNaira } from "@/lib/money";
 import { ORDER_STATUSES, PAYMENT_STATUSES } from "@/lib/constants";
 
@@ -30,7 +31,7 @@ export default async function OrdersPage() {
               <li key={item.id}>{item.name} × {item.quantity}</li>
             ))}
           </ul>
-          <form action={updateOrder} className="mt-4 flex flex-wrap gap-3">
+          <ActionForm action={updateOrder} className="mt-4 flex flex-wrap gap-3">
             <input type="hidden" name="id" value={order.id} />
             <select name="status" defaultValue={order.status} className="rounded-xl border border-black/10 px-3 py-2 text-sm">
               {ORDER_STATUSES.map((status) => (
@@ -43,7 +44,7 @@ export default async function OrdersPage() {
               ))}
             </select>
             <button className="rounded-full bg-green px-4 py-2 text-sm text-white">Update</button>
-          </form>
+          </ActionForm>
         </article>
       ))}
     </div>

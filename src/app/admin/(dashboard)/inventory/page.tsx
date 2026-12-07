@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { recordStock } from "@/app/actions/admin";
+import { ActionForm } from "@/components/ActionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,7 @@ export default async function InventoryPage() {
   return (
     <div className="space-y-8">
       <h1 className="text-3xl font-semibold">Inventory</h1>
-      <form action={recordStock} className="grid gap-3 rounded-2xl bg-paper p-5 shadow-sm md:grid-cols-2">
+      <ActionForm action={recordStock} resetOnSuccess className="grid gap-3 rounded-2xl bg-paper p-5 shadow-sm md:grid-cols-2">
         <select name="productId" required className="rounded-xl border border-black/10 px-3 py-2">
           {products.map((product) => (
             <option key={product.id} value={product.id}>
@@ -33,7 +34,7 @@ export default async function InventoryPage() {
         <input name="quantity" type="number" required placeholder="Quantity (+/- for adjustment)" className="rounded-xl border border-black/10 px-3 py-2" />
         <input name="note" placeholder="Note" className="rounded-xl border border-black/10 px-3 py-2" />
         <button className="rounded-full bg-green px-4 py-2 text-white">Record movement</button>
-      </form>
+      </ActionForm>
       <section className="rounded-2xl bg-paper p-5 shadow-sm">
         <h2 className="text-xl font-semibold">Current stock</h2>
         <div className="mt-4 overflow-x-auto">

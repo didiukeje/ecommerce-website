@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { prisma } from "./prisma";
 
-const COOKIE = "ukeje_admin";
+const COOKIE = "pebbles_admin";
 
 async function sign(value: string) {
   const secret = process.env.AUTH_SECRET || "dev-secret";
