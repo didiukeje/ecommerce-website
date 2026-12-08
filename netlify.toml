@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+
+[build.environment]
+  DATABASE_URL = "file:./prod.db"
+
+[functions]
+  included_files = ["prisma/prod.db", "node_modules/.prisma/client/**"]
